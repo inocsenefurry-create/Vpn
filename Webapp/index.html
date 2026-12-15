@@ -1,229 +1,511 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VPN Free Fire</title>
-<style>
-:root{--bg:#040a18;--glass:rgba(14,34,72,.5);--card:rgba(20,48,98,.42);--bd:rgba(120,210,255,.26);--hi:rgba(200,240,255,.4);--blue:#2a7bff;--cyan:#3ee8ff;--tx:#f2f9ff;--mu:#9ec0e6;--ok:#35e0a1;--warn:#ffc857;--err:#ff6b8b;--star:#ffd15c}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
-body{min-height:100vh;background:radial-gradient(circle at 20% 10%,#0f3270 0,var(--bg) 55%,#02050d 100%);color:var(--tx);overflow-x:hidden}
-.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
-.o1{width:340px;height:340px;background:rgba(42,123,255,.35);top:-80px;left:-80px}
-.o2{width:380px;height:380px;background:rgba(62,232,255,.22);bottom:-90px;right:-70px}
-.hero-bg{position:fixed;right:-4%;bottom:0;height:80vh;z-index:1;pointer-events:none;opacity:.3;animation:pulse 5s ease-in-out infinite}
-.hero-bg img,.hero-bg svg{height:100%;width:auto;filter:drop-shadow(0 0 30px rgba(62,232,255,.6))}
-@keyframes pulse{50%{opacity:.4;transform:translateY(-6px)}}
-.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 110px}
-.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi),0 18px 40px rgba(0,8,24,.55);border-radius:26px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;margin-bottom:18px}
-.logo{display:flex;align-items:center;gap:12px}
-.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-weight:900;color:#031024;box-shadow:0 0 22px rgba(62,232,255,.5)}
-.logo h1{font-size:1.1rem;letter-spacing:.5px}.logo p{font-size:.75rem;color:var(--mu)}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;font-size:.78rem;background:rgba(62,232,255,.12);border:1px solid rgba(62,232,255,.35);color:var(--cyan)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
-.hero{padding:26px 22px;margin-bottom:18px}
-.hero h2{font-size:1.9rem;line-height:1.15;margin-bottom:8px}
-.hero h2 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mu);font-size:.95rem;max-width:80%}
-.sec{padding:22px;margin-bottom:18px}
-.st{font-size:1.05rem;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.mu{color:var(--mu);font-size:.86rem;margin-bottom:14px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.step{padding:12px;border-radius:16px;background:var(--card);border:1px solid rgba(120,210,255,.18);font-size:.82rem;color:var(--mu)}
-.step b{display:block;color:var(--cyan);font-size:1.1rem;margin-bottom:2px}
-.plan{position:relative;background:var(--card);border:1px solid rgba(120,210,255,.22);border-radius:22px;padding:18px;cursor:pointer;transition:.2s}
-.plan.on{border-color:var(--cyan);box-shadow:0 0 26px rgba(62,232,255,.26),inset 0 1px 0 rgba(255,255,255,.4);background:linear-gradient(160deg,rgba(42,123,255,.3),rgba(14,37,78,.65))}
-.tag{font-size:.7rem;padding:4px 10px;border-radius:99px;background:rgba(62,232,255,.16);color:var(--cyan);border:1px solid rgba(62,232,255,.3)}
-.price{font-size:1.6rem;font-weight:800;margin:8px 0}
-.plan ul{list-style:none;font-size:.84rem;color:var(--mu)}.plan li{margin-bottom:4px}
-label{display:block;font-size:.83rem;color:var(--mu);margin:12px 0 6px}
-input,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(130,215,255,.28);background:rgba(5,16,36,.72);color:var(--tx);font-size:16px;outline:none}
-textarea{min-height:76px;resize:vertical}
-input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(62,232,255,.16)}
-.btn{margin-top:14px;width:100%;padding:14px 18px;border:none;border-radius:16px;font-size:.95rem;font-weight:700;cursor:pointer;color:#031024;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 8px 24px rgba(42,123,255,.4)}
-.btn:disabled{opacity:.55}
-.btn.s{background:rgba(62,232,255,.14);color:var(--tx);border:1px solid rgba(62,232,255,.35);box-shadow:none;width:auto;margin:0;padding:8px 14px;font-size:.8rem}
-.nat{margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(42,123,255,.16);border:1px dashed rgba(62,232,255,.55);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-.nat b{font-size:1.15rem;color:var(--cyan);letter-spacing:.5px}
-.al{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:.88rem;display:none}.al.show{display:block}
-.al.ok{background:rgba(53,224,161,.15);border:1px solid var(--ok);color:var(--ok)}.al.err{background:rgba(255,107,139,.15);border:1px solid var(--err);color:var(--err)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{padding:12px;border-radius:16px;background:rgba(8,22,48,.62);border:1px solid rgba(120,210,255,.2);font-size:.74rem;color:var(--mu)}
-.stat div{font-size:1.05rem;font-weight:800;color:var(--cyan);margin-top:3px}
-.item{padding:14px;border-radius:18px;background:rgba(8,22,48,.65);border:1px solid rgba(120,210,255,.2);margin-bottom:10px;font-size:.88rem}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.b{padding:4px 10px;border-radius:99px;font-size:.74rem;font-weight:700}
-.pending{background:rgba(255,200,87,.18);color:var(--warn)}.approved{background:rgba(53,224,161,.18);color:var(--ok)}.rejected{background:rgba(255,107,139,.18);color:var(--err)}
-.deliv{margin-top:10px;padding:12px;border-radius:14px;background:rgba(53,224,161,.1);border:1px solid rgba(53,224,161,.4)}
-.deliv a{display:inline-block;margin:6px 8px 0 0;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#031024;font-weight:700;text-decoration:none;font-size:.84rem}
-.picker{display:flex;gap:8px}.sb{background:rgba(8,22,48,.7);border:1px solid rgba(120,210,255,.25);color:#6f8fb8;border-radius:12px;padding:8px 12px;font-size:1.1rem;cursor:pointer}.sb.on{color:var(--star);border-color:var(--star)}
-.stars{color:var(--star);letter-spacing:1px}
-.hidden{display:none}
-.tgfab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:10;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 0 6px rgba(62,232,255,.15),0 10px 30px rgba(42,123,255,.6);text-decoration:none}
-.tgfab svg{width:28px;height:28px;fill:#031024}
-.foot{text-align:center;color:var(--mu);font-size:.75rem;margin-top:8px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOGETA & GOHAN VPN — Liquid Glass</title>
+  <style>
+    :root {
+      --bg-dark: #040b18;
+      --glass-bg: rgba(12, 31, 66, 0.56);
+      --glass-card: rgba(17, 43, 89, 0.48);
+      --glass-border: rgba(116, 212, 255, 0.3);
+      --glass-highlight: rgba(205, 244, 255, 0.48);
+      --blue-main: #2589ff;
+      --cyan-glow: #38e8ff;
+      --text-main: #f3faff;
+      --text-muted: #9ec0e6;
+      --ok: #35e0a1;
+      --warn: #ffc857;
+      --err: #ff6b8b;
+      --star: #ffd15c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 10%, #0e3068 0%, var(--bg-dark) 55%, #020610 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 360px; height: 360px; background: rgba(37, 137, 255, 0.34); top: -70px; left: -80px; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(56, 232, 255, 0.24); bottom: -90px; right: -70px; }
+
+    /* Silhouettes / corps transparents à aura bleue sans visage protégé */
+    .aura-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 2%;
+      opacity: 0.22;
+    }
+    .aura-silhouette {
+      width: 44%;
+      max-width: 340px;
+      height: 72vh;
+      border-radius: 48% 48% 12% 12% / 38% 38% 10% 10%;
+      background: radial-gradient(circle at 50% 25%, rgba(56, 232, 255, 0.32), rgba(37, 137, 255, 0.08) 65%, transparent 80%);
+      box-shadow: 0 0 48px rgba(56, 232, 255, 0.35), inset 0 0 28px rgba(160, 235, 255, 0.25);
+      border: 1px solid rgba(116, 212, 255, 0.22);
+      animation: auraFloat 4.8s ease-in-out infinite;
+    }
+    .aura-silhouette.right { animation-delay: 1.6s; }
+
+    @keyframes auraFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.18; }
+      50% { transform: translateY(-8px); opacity: 0.26; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 14px 80px;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 18px 40px rgba(0, 8, 24, 0.55);
+      border-radius: 24px;
+    }
+
+    .vip-banner {
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(37, 137, 255, 0.28), rgba(56, 232, 255, 0.22));
+      border: 1px solid rgba(56, 232, 255, 0.45);
+      font-size: 0.84rem;
+      text-align: center;
+      color: #e8f8ff;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan-glow), var(--blue-main));
+      display: grid; place-items: center; font-weight: 800; color: #031024;
+    }
+    .brand h1 { font-size: 1.08rem; }
+    .brand p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .tg-link {
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #031024;
+      background: linear-gradient(135deg, var(--cyan-glow), var(--blue-main));
+    }
+
+    .bell-btn {
+      position: relative;
+      background: rgba(56, 232, 255, 0.14);
+      border: 1px solid rgba(56, 232, 255, 0.35);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .bell-badge {
+      background: var(--cyan-glow);
+      color: #031024;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 8px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.25), rgba(37, 137, 255, 0.35));
+      border-color: rgba(56, 232, 255, 0.5);
+      color: #ffffff;
+    }
+
+    .section { padding: 20px; margin-bottom: 16px; }
+    .section-title {
+      font-size: 1.04rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .muted { color: var(--text-muted); font-size: 0.87rem; margin-bottom: 12px; line-height: 1.45; }
+    .tag {
+      font-size: 0.72rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 232, 255, 0.15); color: var(--cyan-glow); border: 1px solid rgba(56, 232, 255, 0.3);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+    .plan-card, .gift-card, .notif-item, .order-item, .review-card {
+      background: rgba(8, 22, 48, 0.65);
+      border: 1px solid rgba(116, 212, 255, 0.22);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+    .plan-card { cursor: pointer; }
+    .plan-card.active {
+      border-color: var(--cyan-glow);
+      box-shadow: 0 0 22px rgba(56, 232, 255, 0.22);
+      background: linear-gradient(160deg, rgba(37, 137, 255, 0.26), rgba(14, 37, 78, 0.65));
+    }
+    .price { font-size: 1.32rem; font-weight: 800; margin: 6px 0 8px; }
+
+    label { display: block; font-size: 0.82rem; color: var(--text-muted); margin: 10px 0 5px; }
+    input[type="text"], input[type="password"], input[type="file"], textarea {
+      width: 100%; padding: 11px 13px; border-radius: 14px;
+      border: 1px solid rgba(130, 215, 255, 0.28);
+      background: rgba(5, 16, 36, 0.75); color: var(--text-main); font-size: 0.9rem;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+
+    .btn {
+      margin-top: 14px; width: 100%; padding: 12px 16px; border: none; border-radius: 16px;
+      font-size: 0.92rem; font-weight: 700; cursor: pointer; color: #031024;
+      background: linear-gradient(135deg, var(--cyan-glow), var(--blue-main));
+    }
+    .btn-sm {
+      width: auto; margin-top: 0; padding: 8px 13px; font-size: 0.8rem;
+      background: rgba(56, 232, 255, 0.16); color: var(--text-main); border: 1px solid rgba(56, 232, 255, 0.35);
+    }
+
+    .natcash-box {
+      margin-top: 12px; padding: 13px 15px; border-radius: 16px;
+      background: rgba(37, 137, 255, 0.16); border: 1px dashed rgba(56, 232, 255, 0.55);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .natcash-num { font-size: 1.08rem; font-weight: 800; color: var(--cyan-glow); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box { padding: 12px; border-radius: 16px; background: rgba(8, 22, 48, 0.65); border: 1px solid rgba(116, 212, 255, 0.2); }
+    .stat-box .val { font-size: 1.1rem; font-weight: 800; color: var(--cyan-glow); margin-top: 4px; }
+
+    .stars-picker { display: flex; gap: 8px; margin-top: 4px; }
+    .star-btn {
+      background: rgba(8, 22, 48, 0.72); border: 1px solid rgba(116, 212, 255, 0.25);
+      color: #6f8fb8; border-radius: 12px; padding: 8px 12px; font-size: 1.1rem; cursor: pointer;
+    }
+    .star-btn.selected { color: var(--star); border-color: var(--star); }
+    .stars-display { color: var(--star); letter-spacing: 1px; }
+
+    .like-box {
+      padding: 14px; border-radius: 16px;
+      background: rgba(8, 22, 48, 0.65); border: 1px solid rgba(56, 232, 255, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .alert { margin-top: 10px; padding: 11px 13px; border-radius: 14px; font-size: 0.86rem; display: none; }
+    .alert.show { display: block; }
+    .alert.ok { background: rgba(53, 224, 161, 0.15); border: 1px solid var(--ok); color: var(--ok); }
+    .alert.err { background: rgba(255, 107, 139, 0.15); border: 1px solid var(--err); color: var(--err); }
+
+    .badge-st { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .st-pending { background: rgba(255, 200, 87, 0.18); color: var(--warn); }
+    .st-approved { background: rgba(53, 224, 161, 0.18); color: var(--ok); }
+    .st-rejected { background: rgba(255, 107, 139, 0.18); color: var(--err); }
+
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
-<div class="hero-bg">
-<img src="/jinwoo.png" alt="" onerror="this.remove()">
-<svg viewBox="0 0 300 500" fill="none"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ee8ff"/><stop offset="1" stop-color="#2a1a8a"/></linearGradient></defs><path d="M150 40c-45 0-72 34-72 82 0 22 6 38 14 50-40 18-70 50-80 120L0 500h300l-12-208c-10-70-40-102-80-120 8-12 14-28 14-50 0-48-27-82-72-82z" fill="url(#a)" opacity=".5"/><circle cx="125" cy="118" r="5" fill="#fff"/><circle cx="175" cy="118" r="5" fill="#fff"/></svg>
-</div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="aura-backdrop">
+    <div class="aura-silhouette"></div>
+    <div class="aura-silhouette right"></div>
+  </div>
 
-<div class="wrap">
-<header class="top glass">
-<div class="logo"><div class="mark" id="mark">K</div><div><h1 id="brand">KAIZEN VPN</h1><p>Shadow Edition · Free Fire</p></div></div>
-<span class="pill"><span class="dot"></span>En ligne</span>
-</header>
+  <div class="container" id="swipeContainer">
+    <div class="vip-banner" id="vipBanner">
+      ⭐ VPN VIP Pro : Accès prioritaire, haute vitesse & bonus exclusifs dans le Cadeau Pass.
+    </div>
 
-<section class="hero glass"><h2>Le VPN <span>premium</span> pour Free Fire</h2><p>Un ping plus bas, une connexion plus stable. Commande en 2 minutes, livraison rapide.</p></section>
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-logo">GG</div>
+        <div>
+          <h1 id="brandTitle">GOGETA & GOHAN VPN</h1>
+          <p>Liquid Glass Bleu • Reconnexion Auto</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="bell-btn" id="btnBell" type="button">
+          🔔 Cloche <span class="bell-badge" id="bellCount">0</span>
+        </button>
+        <a id="tgTopLink" class="tg-link" href="https://t.me/Kaizen_sensi" target="_blank" rel="noopener noreferrer">
+          ✈️ @Kaizen_sensi
+        </a>
+      </div>
+    </header>
 
-<section class="sec glass" id="auth">
-<div class="st"><span>Connexion</span><span class="tag">Reconnexion auto</span></div>
-<p class="mu">Crée un compte ou connecte-toi pour commander et suivre tes achats.</p>
-<label for="u">Nom d'utilisateur</label><input id="u" type="text" autocomplete="username" placeholder="Ex. JeanMarc">
-<label for="p">Mot de passe</label><input id="p" type="password" autocomplete="current-password" placeholder="••••••">
-<div class="g2"><button class="btn" id="bl">Se connecter</button><button class="btn" id="br">Créer un compte</button></div>
-<div id="aa" class="al"></div>
-</section>
+    <!-- Panneau Notifications (Cloche) -->
+    <section id="notifPanel" class="section glass hidden">
+      <div class="section-title">
+        <span>🔔 Notifications & Livraisons (2h–3h après approbation)</span>
+        <button class="btn btn-sm" id="btnMarkRead" type="button">Tout marquer lu</button>
+      </div>
+      <div id="notifList"><p class="muted">Connecte-toi pour voir tes notifications de commande.</p></div>
+    </section>
 
-<div id="app" class="hidden">
-<section class="sec glass">
-<div class="st"><span>Bonjour, <b id="me"></b></span><button class="btn s" id="out">Déconnexion</button></div>
-<div class="steps"><div class="step"><b>1</b>Choisis ton offre</div><div class="step"><b>2</b>Paie par Natcash</div><div class="step"><b>3</b>Envoie transcode + capture</div><div class="step"><b>4</b>Reçois ton accès</div></div>
-</section>
+    <!-- Navigation Onglets + Swipe -->
+    <nav class="tabs-bar glass">
+      <button class="tab-btn active" data-tab="accueil" type="button">Accueil</button>
+      <button class="tab-btn" data-tab="commandes" type="button">Commandes</button>
+      <button class="tab-btn" data-tab="cadeau" type="button">Cadeau Pass</button>
+      <button class="tab-btn" data-tab="avis" type="button">Avis</button>
+    </nav>
 
-<section class="sec glass">
-<div class="st"><span>Choisis ton offre</span></div>
-<div id="plans" class="g2"></div>
-<div class="nat"><div><div style="font-size:.78rem;color:var(--mu)">Numéro Natcash</div><b id="nat">…</b></div><button class="btn s" id="cp" type="button">Copier</button></div>
-<form id="of">
-<label for="tc">Transcode (12 chiffres)</label><input id="tc" type="text" inputmode="numeric" maxlength="12" placeholder="123456789012" required>
-<label for="ss">Capture d'écran du paiement</label><input id="ss" type="file" accept="image/*" required>
-<button class="btn" id="bo" type="submit">Continuer la commande</button>
-</form>
-<div id="oa" class="al"></div>
-</section>
+    <!-- ONGLET 1 : ACCUEIL (Vitrine distincte) -->
+    <section id="tab-accueil" class="section glass tab-panel">
+      <div class="section-title">
+        <span>Bienvenue sur GOGETA & GOHAN VPN</span>
+        <span class="tag">Vitrine Officielle</span>
+      </div>
+      <p class="muted">
+        Découvre notre espace VPN au style <strong>Liquid Glass</strong> bleu & cyan. Commande simplement ton accès via Natcash, suis ta validation en direct avec la cloche de notification, et profite des avantages réservés au <strong>VPN VIP Pro</strong>.
+      </p>
+      <div class="grid-2">
+        <div class="gift-card">
+          <strong>⚡ Activation & Suivi</strong>
+          <p class="muted" style="margin:6px 0 0;">Envoie ton transcode à 12 chiffres et ta capture d'écran. Une fois approuvée, la livraison se fait sous <strong>2 à 3 heures</strong>.</p>
+        </div>
+        <div class="gift-card">
+          <strong>🎁 Cadeau Pass • Aura Drop</strong>
+          <p class="muted" style="margin:6px 0 0;">Retrouve dans l'onglet <em>Cadeau Pass</em> les nouveaux produits, bonus et cadeaux gratuits partagés.</p>
+        </div>
+      </div>
+      <button class="btn" id="btnGoOrders" type="button">Voir les produits & commander</button>
+    </section>
 
-<section class="sec glass">
-<div class="st"><span>Mes commandes & accès</span><button class="btn s" id="rf" type="button">Actualiser</button></div>
-<p class="mu">Après validation, ton lien et ta vidéo d'installation apparaissent ici.</p>
-<div class="stats"><div class="stat">Commandes<div id="s1">0</div></div><div class="stat">Validé<div id="s2">0 HTG</div></div><div class="stat">Soumis<div id="s3">0 HTG</div></div></div>
-<div id="ol"></div>
-</section>
-</div>
+    <!-- ONGLET 2 : COMMANDES & COMPTES -->
+    <div id="tab-commandes" class="tab-panel hidden">
+      <section id="authSection" class="section glass">
+        <div class="section-title">
+          <span>Connexion & Inscription Client</span>
+          <span class="tag">Historique sauvegardé</span>
+        </div>
+        <p class="muted">Crée ton compte ou connecte-toi pour retrouver tes anciens achats et te reconnecter automatiquement sur cet appareil.</p>
 
-<section class="sec glass">
-<div class="st"><span>Avis clients</span><button class="btn s" id="lk" type="button">💙 <span id="lc">0</span></button></div>
-<p class="mu">Note moyenne : <b id="av">0.0</b>/5 ★ (<span id="tr">0</span> avis)</p>
-<form id="rfm"><label>Ta note</label><div class="picker" id="pk"></div>
-<label for="ra">Pseudo (optionnel)</label><input id="ra" type="text" maxlength="32" placeholder="Ex. Kevin">
-<label for="rc">Commentaire</label><textarea id="rc" maxlength="280" required placeholder="Service rapide et fiable !"></textarea>
-<button class="btn" type="submit">Publier mon avis</button></form>
-<div id="ra2" class="al"></div><div id="rl" style="margin-top:14px"></div>
-</section>
-<p class="foot">© <span id="yr"></span> · Paiement Natcash · Support Telegram</p>
-</div>
+        <div class="grid-2">
+          <div>
+            <label for="authUsername">Nom d'utilisateur</label>
+            <input id="authUsername" type="text" placeholder="Ex. JeanMarc" autocomplete="username" />
+          </div>
+          <div>
+            <label for="authPassword">Mot de passe</label>
+            <input id="authPassword" type="password" placeholder="••••••" autocomplete="current-password" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <button class="btn" id="btnLogin" type="button">Se connecter</button>
+          <button class="btn" id="btnRegister" type="button">Créer un compte</button>
+        </div>
+        <div id="authAlert" class="alert"></div>
+      </section>
 
-<a class="tgfab" id="fab" href="https://t.me/Kaizen_sensi" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19c-.2 1-.8 1.2-1.6.8l-4.6-3.4-2.2 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 12.9l-4.6-1.4c-1-.3-1-1 .2-1.5L20.400 3.100c.9-.3 1.700.2 1.500 1.200z"/></svg></a>
+      <div id="appSection" class="hidden">
+        <section class="section glass">
+          <div class="section-title">
+            <span>Compte : <strong id="currentUserLabel"></strong></span>
+            <button class="btn btn-sm" id="btnLogout" type="button">Déconnexion</button>
+          </div>
+          <p class="muted">Choisis ton produit VPN, effectue le paiement Natcash puis soumets ton transcode à 12 chiffres et ta capture d'écran.</p>
 
-<script>
-const $=id=>document.getElementById(id);
-const TK="vpn_token",DK="vpn_dev";
-const dev=()=>{let d=localStorage.getItem(DK);if(!d){d="dev_"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(DK,d)}return d};
-const hdr=(x={})=>{const h={"X-Device-Id":dev(),...x},t=localStorage.getItem(TK);if(t)h.Authorization="Bearer "+t;return h};
-const esc=s=>{const d=document.createElement("div");d.textContent=s||"";return d.innerHTML};
-const say=(el,m,t="ok")=>{el.textContent=m;el.className="al show "+t};
-let plans=[],plan="standard",rate=5;
+          <div id="plansGrid" class="grid-2"></div>
 
-async function api(url,opt={}){
-  try{
-    const r=await fetch(url,{...opt,headers:hdr(opt.headers||{})});
-    const txt=await r.text();let j;
-    try{j=JSON.parse(txt)}catch{throw new Error("Le serveur ne répond pas correctement. Réessaie dans un instant.")}
-    if(r.status===401&&localStorage.getItem(TK)){localStorage.removeItem(TK);showAuth()}
-    return j;
-  }catch(e){return{ok:false,error:e.message||"Connexion impossible."}}
-}
-function showApp(u){$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("me").textContent=u;loadOrders()}
-function showAuth(){$("auth").classList.remove("hidden");$("app").classList.add("hidden")}
+          <div class="natcash-box">
+            <div>
+              <div style="font-size:0.78rem;color:var(--text-muted)">Numéro Natcash officiel</div>
+              <div class="natcash-num" id="natcashDisplay">Chargement...</div>
+            </div>
+            <button class="btn btn-sm" id="btnCopyNatcash" type="button">Copier</button>
+          </div>
 
-function drawPlans(){
-  $("plans").innerHTML="";
-  plans.forEach(p=>{
-    const c=document.createElement("div");c.className="plan"+(p.id===plan?" on":"");
-    c.onclick=()=>{plan=p.id;drawPlans()};
-    c.innerHTML=`<div class="row"><strong>${esc(p.name)}</strong><span class="tag">${esc(p.badge)}</span></div><div class="price">${p.price_htg} HTG</div><ul>${p.features.map(f=>`<li>• ${esc(f)}</li>`).join("")}</ul>`;
-    $("plans").appendChild(c);
-  });
-}
-async function loadConfig(){
-  const d=await api("/api/config");if(!d.ok)return;
-  $("brand").textContent=d.brand_name;$("mark").textContent=d.brand_name.charAt(0);document.title=d.brand_name;
-  $("nat").textContent=d.natcash_number;$("fab").href=d.telegram_url;plans=d.plans||[];drawPlans();
-}
-async function auth(kind){
-  const u=$("u").value.trim(),p=$("p").value.trim();
-  if(!u||!p)return say($("aa"),"Remplis ton nom et ton mot de passe.","err");
-  const d=await api("/api/auth/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})});
-  if(!d.ok)return say($("aa"),d.error||"Erreur.","err");
-  localStorage.setItem(TK,d.token);$("p").value="";showApp(d.user.username);
-}
-const badge=s=>({pending:"En attente",approved:"Validée",rejected:"Refusée"}[s]||s);
-async function loadOrders(){
-  const d=await api("/api/orders");if(!d.ok)return;
-  $("s1").textContent=d.summary.total_orders;$("s2").textContent=d.summary.approved_htg+" HTG";$("s3").textContent=d.summary.submitted_htg+" HTG";
-  $("ol").innerHTML=d.orders.length?d.orders.map(o=>`
-   <div class="item"><div class="row"><strong>${esc(o.plan_name)}</strong><span class="b ${o.status}">${badge(o.status)}</span></div>
-   <div style="color:var(--mu)">${esc(o.order_code)} · ${o.price_htg} HTG</div><div style="margin-top:4px">${esc(o.admin_note)}</div>
-   ${o.delivery_link?`<div class="deliv"><b>Ton accès est prêt ✅</b><br><a href="${esc(o.delivery_link)}" target="_blank" rel="noopener">Ouvrir mon VPN</a>${o.delivery_video?`<a href="${esc(o.delivery_video)}" target="_blank" rel="noopener">▶ Voir la vidéo</a>`:""}</div>`:""}</div>`).join(""):'<p class="mu">Aucune commande pour le moment.</p>';
-}
-async function loadReviews(){
-  const d=await api("/api/reviews");if(!d.ok)return;
-  $("av").textContent=d.avg.toFixed(1);$("tr").textContent=d.total;$("lc").textContent=d.likes;
-  $("rl").innerHTML=d.reviews.map(r=>`<div class="item"><div class="row"><strong>${esc(r.author_name)}</strong><span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>${esc(r.comment)}</div>`).join("");
-}
-function drawPicker(){
-  $("pk").innerHTML="";
-  for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.className="sb"+(i<=rate?" on":"");b.textContent="★";b.onclick=()=>{rate=i;drawPicker()};$("pk").appendChild(b)}
-}
+          <form id="orderForm">
+            <label for="transcodeInput">Transcode de transaction (12 chiffres)</label>
+            <input id="transcodeInput" type="text" inputmode="numeric" maxlength="12" placeholder="123456789012" required />
 
-$("bl").onclick=()=>auth("login");$("br").onclick=()=>auth("register");
-$("out").onclick=async()=>{await api("/api/auth/logout",{method:"POST"});localStorage.removeItem(TK);showAuth()};
-$("rf").onclick=loadOrders;
-$("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("nat").textContent);say($("oa"),"Numéro copié ✅")}catch{say($("oa"),"Copie le numéro à la main.","err")}};
-$("of").onsubmit=async e=>{
-  e.preventDefault();
-  const tc=$("tc").value.trim(),f=$("ss").files[0];
-  if(!/^\d{12}$/.test(tc))return say($("oa"),"Le transcode doit avoir 12 chiffres.","err");
-  if(!f)return say($("oa"),"Ajoute la capture d'écran.","err");
-  const fd=new FormData();fd.append("plan_id",plan);fd.append("transcode_12",tc);fd.append("screenshot",f);
-  $("bo").disabled=true;
-  const d=await api("/api/orders",{method:"POST",body:fd});
-  $("bo").disabled=false;
-  if(!d.ok)return say($("oa"),d.error||"Erreur.","err");
-  say($("oa"),"Commande "+d.order_code+" envoyée ✅ Écris-moi sur Telegram (bouton en bas) pour recevoir ton accès.");
-  $("of").reset();loadOrders();
-};
-$("lk").onclick=async()=>{
-  if(localStorage.getItem("vpn_liked"))return;
-  const d=await api("/api/like",{method:"POST"});
-  if(d.ok){localStorage.setItem("vpn_liked","1");$("lc").textContent=d.likes}
-};
-$("rfm").onsubmit=async e=>{
-  e.preventDefault();
-  const d=await api("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rating:rate,author:$("ra").value,comment:$("rc").value})});
-  if(!d.ok)return say($("ra2"),d.error||"Erreur.","err");
-  say($("ra2"),"Merci pour ton avis ⭐");$("rc").value="";loadReviews();
-};
+            <label for="screenshotInput">Capture d'écran du paiement</label>
+            <input id="screenshotInput" type="file" accept="image/*" required />
 
-$("yr").textContent=new Date().getFullYear();
-drawPicker();loadConfig();loadReviews();
-(async()=>{if(!localStorage.getItem(TK))return;const d=await api("/api/auth/me");if(d.authenticated)showApp(d.user.username);else localStorage.removeItem(TK)})();
-</script>
-</body>
-  </html>
-  
+            <button class="btn" type="submit" id="btnSubmitOrder">Envoyer la commande</button>
+          </form>
+          <div id="orderAlert" class="alert"></div>
+        </section>
+
+        <section class="section glass">
+          <div class="section-title">
+            <span>Mes Anciens Achats & Historique</span>
+            <button class="btn btn-sm" id="btnRefreshOrders" type="button">Actualiser</button>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div style="font-size:0.76rem;color:var(--text-muted)">Achats</div>
+              <div class="val" id="statCount">0</div>
+            </div>
+            <div class="stat-box">
+              <div style="font-size:0.76rem;color:var(--text-muted)">Approuvé</div>
+              <div class="val" id="statApproved">0 HTG</div>
+            </div>
+            <div class="stat-box">
+              <div style="font-size:0.76rem;color:var(--text-muted)">Total soumis</div>
+              <div class="val" id="statSubmitted">0 HTG</div>
+            </div>
+          </div>
+          <div id="ordersList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ONGLET 3 : CADEAU PASS -->
+    <section id="tab-cadeau" class="section glass tab-panel hidden">
+      <div class="section-title">
+        <span id="giftPassTitle">Cadeau Pass • Aura Drop</span>
+        <span class="tag">Livraisons & Bonus</span>
+      </div>
+      <p class="muted">Espace dédié aux nouveaux produits, accès VPN livrés et petits cadeaux gratuits.</p>
+      <div id="giftDropsList"></div>
+    </section>
+
+    <!-- ONGLET 4 : J'AIME, ÉTOILES (BASE 400) & AVIS -->
+    <section id="tab-avis" class="section glass tab-panel hidden">
+      <div class="like-box">
+        <div class="section-title">
+          <span>💙 J'aime & Soutien de la communauté</span>
+          <button class="btn btn-sm" id="btnLike" type="button">👍 J'aime (<span id="likesCounter">0</span>)</button>
+        </div>
+        <p class="muted" style="margin-bottom:0;">
+          ✨ Ce sont des personnes qui ont acheté, soutenu le site, aimé et partagé leur avis et leurs étoiles 💬⭐.
+        </p>
+      </div>
+
+      <div class="section-title">
+        <span>⭐ Étoiles & Avis Clients</span>
+        <span class="tag">Base : <strong id="totalStarsText">400</strong> étoiles</span>
+      </div>
+      <p class="muted">
+        Note moyenne : <strong id="avgRatingText">4.9</strong> / 5 ★ (<span id="totalReviewsText">82</span> avis). Clique sur le nombre d'étoiles puis valide ton commentaire.
+      </p>
+
+      <form id="reviewForm">
+        <label>Choisis tes étoiles (1 à 5)</label>
+        <div class="stars-picker" id="starsPicker">
+          <button type="button" class="star-btn" data-val="1">★</button>
+          <button type="button" class="star-btn" data-val="2">★</button>
+          <button type="button" class="star-btn" data-val="3">★</button>
+          <button type="button" class="star-btn" data-val="4">★</button>
+          <button type="button" class="star-btn selected" data-val="5">★</button>
+        </div>
+
+        <label for="reviewAuthor">Ton nom / pseudo</label>
+        <input id="reviewAuthor" type="text" maxlength="32" placeholder="Ex. KaysenFan" />
+
+        <label for="reviewComment">Ton commentaire</label>
+        <textarea id="reviewComment" maxlength="280" placeholder="Ex. Très bon service VPN, rapide et fiable !" required></textarea>
+
+        <button class="btn" type="submit">Valider et publier mon avis</button>
+      </form>
+      <div id="reviewAlert" class="alert"></div>
+
+      <div id="reviewsList" style="margin-top:16px;"></div>
+    </section>
+  </div>
+
+  <script>
+    const TOKEN_KEY = "gogeta_vpn_token";
+    const DEV_KEY = "gogeta_vpn_dev_fp";
+    const TAB_ORDER = ["accueil", "commandes", "cadeau", "avis"];
+
+    let selectedPlanId = "standard";
+    let plansData = [];
+    let selectedRating = 5;
+
+    function getDeviceId() {
+      let fp = localStorage.getItem(DEV_KEY);
+      if (!fp) {
+        fp = "dev_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+        localStorage.setItem(DEV_KEY, fp);
+      }
+      return fp;
+    }
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+    function setToken(t) { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); }
+    function authHeaders(extra = {}) {
+      const h = { "X-Device-Id": getDeviceId(), ...extra };
+      const t = getToken();
+      if (t) h["Authorization"] = "Bearer " + t;
+      return h;
+    }
+    function escapeHtml(s) {
+      const d = document.createElement("div");
+      d.textContent = s || "";
+      return d.innerHTML;
+    }
+    function showAlert(el, msg, type = "ok") {
+      el.textContent = msg;
+      el.className = "alert show " + type;
+    }
+
+    function setActiveTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      const t
