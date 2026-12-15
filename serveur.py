@@ -8,14 +8,21 @@ import threading
 import time
 from datetime import datetime
 from functools import wraps
-from urllib.parse import urlparse
 
 import requests
 from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-WEB_APP_DIR = os.path.join(BASE_DIR, "web-app")
+
+# Détecte automatiquement web-app ou webapp selon ce qui existe sur GitHub
+if os.path.isdir(os.path.join(BASE_DIR, "web-app")):
+    WEB_APP_DIR = os.path.join(BASE_DIR, "web-app")
+elif os.path.isdir(os.path.join(BASE_DIR, "webapp")):
+    WEB_APP_DIR = os.path.join(BASE_DIR, "webapp")
+else:
+    WEB_APP_DIR = os.path.join(BASE_DIR, "web-app")
+
 DB_PATH = os.path.join(BASE_DIR, "vpn_system.db")
 UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 
@@ -25,8 +32,8 @@ os.makedirs(WEB_APP_DIR, exist_ok=True)
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 ADMIN_CHAT_ID = os.environ.get("ADMIN_CHAT_ID", "").strip()
 NATCASH_NUMBER = os.environ.get("NATCASH_NUMBER", "Non configuré").strip()
+TELEGRAM_CONTACT = os.environ.get("TELEGRAM_CONTACT", "Kaizen_sensi").lstrip("@").strip()
 SECRET_KEY = os.environ.get("SECRET_KEY", "") or secrets.token_hex(32)
-PUBLIC_BASE_URL = os.environ.get("RENDER_EXTERNAL_URL", "").strip()
 
 app = Flask(__name__, static_folder=WEB_APP_DIR, static_url_path="")
 
@@ -83,6 +90,26 @@ def init_db():
         )
         """
     )
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS reviews (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            author_name TEXT NOT NULL,
+            rating INTEGER NOT NULL,
+            comment TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )
+        """
+    )
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS store_stats (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            likes_count INTEGER NOT NULL DEFAULT 0
+        )
+        """
+    )
+    cur.execute("INSERT OR IGNORE INTO store_stats (id, likes_count) VALUES (1, 0)")
     conn.commit()
     conn.close()
 
@@ -125,7 +152,6 @@ def current_user(req):
         conn.close()
         return None
 
-    # Si l'appareil change de manière incompatible, on exige une reconnexion
     if row["device_fp"] and not hmac.compare_digest(row["device_fp"], dev_fp):
         conn.close()
         return None
@@ -245,7 +271,6 @@ def update_order_status(order_code: str, new_status: str):
 
 
 def telegram_polling_loop():
-    """Écoute les clics Approuver / Refuser dans Telegram sans nécessiter de webhook."""
     if not BOT_TOKEN:
         return
     offset = 0
@@ -267,7 +292,11 @@ def telegram_polling_loop():
                     if ADMIN_CHAT_ID and from_id != ADMIN_CHAT_ID:
                         telegram_api(
                             "answerCallbackQuery",
-                            data={"callback_query_id": cb_id, "text": "Action réservée à l'admin.", "show_alert": True},
+                            data={
+                                "callback_query_id": cb_id,
+                                "text": "Action réservée à l'admin.",
+                                "show_alert": True,
+                            },
                         )
                         continue
 
@@ -329,7 +358,10 @@ def get_config():
     return jsonify(
         {
             "ok": True,
-            "brand_name": "GOGETA VPN",
+            "brand_name": "GOGETA & GOHAN VPN",
+            "duo_label": "Gogeta × Son Gohan Aura",
+            "telegram_username": TELEGRAM_CONTACT,
+            "telegram_url": f"https://t.me/{TELEGRAM_CONTACT}",
             "natcash_number": NATCASH_NUMBER,
             "telegram_ready": bool(BOT_TOKEN and ADMIN_CHAT_ID),
             "plans": [
@@ -547,6 +579,72 @@ def create_order():
             },
         }
     )
+
+
+@app.route("/api/reviews", methods=["GET"])
+def get_reviews():
+    conn = get_db()
+    stats_row = conn.execute("SELECT likes_count FROM store_stats WHERE id = 1").fetchone()
+    likes_count = stats_row["likes_count"] if stats_row else 0
+    rows = conn.execute(
+        "SELECT id, author_name, rating, comment, created_at FROM reviews ORDER BY id DESC LIMIT 40"
+    ).fetchall()
+    conn.close()
+
+    reviews = [dict(r) for r in rows]
+    total_reviews = len(reviews)
+    avg_rating = round(sum(r["rating"] for r in reviews) / total_reviews, 1) if total_reviews else 0.0
+
+    return jsonify(
+        {
+            "ok": True,
+            "likes_count": likes_count,
+            "total_reviews": total_reviews,
+            "average_rating": avg_rating,
+            "reviews": reviews,
+        }
+    )
+
+
+@app.route("/api/like", methods=["POST"])
+def add_like():
+    conn = get_db()
+    conn.execute("UPDATE store_stats SET likes_count = likes_count + 1 WHERE id = 1")
+    conn.commit()
+    row = conn.execute("SELECT likes_count FROM store_stats WHERE id = 1").fetchone()
+    conn.close()
+    return jsonify({"ok": True, "likes_count": row["likes_count"] if row else 0})
+
+
+@app.route("/api/reviews", methods=["POST"])
+def create_review():
+    payload = request.get_json(silent=True) or {}
+    author = (payload.get("author_name") or "").strip()
+    comment = (payload.get("comment") or "").strip()
+    try:
+        rating = int(payload.get("rating", 5))
+    except (ValueError, TypeError):
+        rating = 5
+
+    if rating < 1 or rating > 5:
+        return jsonify({"ok": False, "error": "La note doit être entre 1 et 5 étoiles."}), 400
+    if len(comment) < 3 or len(comment) > 280:
+        return jsonify({"ok": False, "error": "Écris un avis entre 3 et 280 caractères."}), 400
+
+    logged_user = current_user(request)
+    final_author = author or (logged_user["username"] if logged_user else "Client vérifié")
+    final_author = final_author[:32]
+    now = datetime.utcnow().strftime("%d/%m/%Y %H:%M")
+
+    conn = get_db()
+    conn.execute(
+        "INSERT INTO reviews (author_name, rating, comment, created_at) VALUES (?, ?, ?, ?)",
+        (final_author, rating, comment, now),
+    )
+    conn.commit()
+    conn.close()
+
+    return jsonify({"ok": True})
 
 
 init_db()
