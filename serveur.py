@@ -1,4 +1,4 @@
-"""SHADOW PASS - Flask + PostgreSQL (SQLite en secours local) + Telegram."""
+a"""SHADOW PASS - Flask + PostgreSQL (SQLite en secours local) + Telegram."""
 import hashlib, hmac, json, os, re, secrets, threading, time
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -407,5 +407,6 @@ def send_backup(reason="Sauvegarde automatique"):
     if not (BOT_TOKEN and ADMIN_CHAT_ID):
         return
     raw = json.dumps(export_json(), ensure_ascii=False).encode("utf-8")
-    tg("sendDocument", {"chat_id": ADMIN_CHAT_ID, "caption": f"💾 {reason} · {now()} UTC · privé (réponds /restore pour restaurer)"},
-       {"document": ("shadow_pass_backup.json", raw
+    caption = f"💾 {reason} · {now()} UTC · privé (réponds /restore pour restaurer)"
+    data = {"chat_id": ADMIN_CHAT_ID, "caption": caption}
+    files = {"document": ("shadow_pass_bac
