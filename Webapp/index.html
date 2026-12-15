@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030a1c">
+<title>SHADOW PASS</title>
+<style>
+:root{--bg:#030a1c;--cy:#52eaff;--bl:#2b7bff;--tx:#f3faff;--mu:#a4c4ea;--ok:#37e3a4;--wa:#ffc857;--er:#ff6b8b;--st:#ffd15c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+html,body{height:100%}
+body{display:grid;grid-template-rows:auto auto 1fr;height:100dvh;overflow:hidden;color:var(--tx);background:radial-gradient(circle at 20% 8%,#12388a 0,var(--bg) 55%,#01040c 100%)}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px)}.o1{width:360px;height:360px;background:rgba(43,123,255,.38);top:-90px;left:-90px}.o2{width:420px;height:420px;background:rgba(82,234,255,.22);bottom:-110px;right:-90px}
+.hero-sil{position:absolute;bottom:0;height:78vh;width:46vw;max-width:360px;opacity:.38;animation:fl 6s ease-in-out infinite}
+.hero-sil.l{left:-3vw}.hero-sil.r{right:-3vw;animation-delay:2s}
+.hero-sil svg,.hero-sil img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 26px rgba(82,234,255,.75));mix-blend-mode:screen}
+@keyframes fl{50%{transform:translateY(-10px);opacity:.5}}
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid rgba(255,255,255,.2);border-radius:26px;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.07),0 14px 40px rgba(0,10,40,.45)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 8% 0,rgba(255,255,255,.26),transparent 48%)}
+header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:max(10px,env(safe-area-inset-top)) 12px 8px;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:900;color:#021028;background:linear-gradient(135deg,var(--cy),var(--bl));box-shadow:0 0 22px rgba(82,234,255,.55)}
+.brand h1{font-size:1.05rem;letter-spacing:1.5px}.brand p{font-size:.7rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ico{display:flex;gap:8px}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:var(--tx);font-size:1.05rem;cursor:pointer}
+.badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:99px;background:var(--cy);color:#021028;font-size:.68rem;font-weight:800;display:none;place-items:center;padding:0 4px}
+.badge.on{display:grid}
+nav{position:relative;z-index:4;margin:0 12px 8px;padding:5px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-radius:99px}
+nav::-webkit-scrollbar{display:none}
+.tb{flex:1 0 auto;padding:10px 15px;border:0;border-radius:99px;background:transparent;color:var(--mu);font-weight:700;font-size:.76rem;letter-spacing:.5px;cursor:pointer;transition:.25s}
+.tb.on{color:#fff;background:linear-gradient(135deg,rgba(82,234,255,.38),rgba(43,123,255,.5));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 16px rgba(43,123,255,.4)}
+.pager{min-height:0;position:relative;z-index:3;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pager::-webkit-scrollbar{display:none}
+.panel{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:4px 12px 120px;max-width:100vw}
+.wrap{max-width:720px;margin:0 auto}
+.sec{padding:20px;margin-bottom:14px;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+h2{font-size:1.45rem;line-height:1.2;margin-bottom:8px}h3{font-size:1rem;margin-bottom:6px}
+h2 em{font-style:normal;background:linear-gradient(90deg,var(--cy),#8fb6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mu{color:var(--mu);font-size:.86rem;line-height:1.5;margin-bottom:12px}.sm{font-size:.74rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:.7rem;padding:4px 10px;border-radius:99px;background:rgba(82,234,255,.16);color:var(--cy);border:1px solid rgba(82,234,255,.32)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.star9{padding:14px 8px;border-radius:20px;text-align:center;font-size:.72rem;color:var(--mu);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.star9 b{display:block;font-size:1.3rem;margin-bottom:4px;color:var(--st);text-shadow:0 0 12px rgba(255,209,92,.6)}
+.btn{display:block;width:100%;margin-top:12px;padding:14px 18px;border:0;border-radius:18px;font-size:.92rem;font-weight:800;color:#021028;cursor:pointer;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--cy),var(--bl));box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 8px 24px rgba(43,123,255,.45);transition:.2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5}
+.btn.s{display:inline-block;width:auto;margin:0;padding:8px 14px;font-size:.78rem;color:var(--tx);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.btn.d{background:rgba(255,107,139,.2);color:#ffd5df;border:1px solid var(--er);box-shadow:none}
+.cat,.opt,.item,.nt,.fq{padding:14px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);margin-bottom:9px;font-size:.86rem}
+.cat{cursor:pointer;transition:.2s}.cat.on,.opt.on{border-color:var(--cy);background:linear-gradient(150deg,rgba(43,123,255,.34),rgba(255,255,255,.07));box-shadow:0 0 26px rgba(82,234,255,.25)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0}
+.opt{margin:0;cursor:pointer;text-align:center}.opt b{display:block;font-size:1.05rem;color:var(--cy);margin-top:3px}.opt small{color:var(--wa);font-size:.66rem}
+label{display:block;font-size:.8rem;color:var(--mu);margin:12px 0 6px}
+input,textarea,select{width:100%;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(2,10,30,.55);color:var(--tx);font-size:16px;outline:none}
+textarea{min-height:80px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(82,234,255,.18)}
+.nat{margin-top:12px;padding:13px 15px;border-radius:18px;background:rgba(43,123,255,.18);border:1px dashed rgba(82,234,255,.6);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nat b{font-size:1.1rem;color:var(--cy)}
+.al{display:none;margin-top:10px;padding:11px 13px;border-radius:14px;font-size:.84rem}.al.show{display:block}
+.al.ok{background:rgba(55,227,164,.15);border:1px solid var(--ok);color:var(--ok)}.al.er{background:rgba(255,107,139,.15);border:1px solid var(--er);color:var(--er)}
+.b{padding:4px 10px;border-radius:99px;font-size:.7rem;font-weight:800}
+.s-pending,.s-to_verify{background:rgba(255,200,87,.2);color:var(--wa)}.s-approved{background:rgba(82,234,255,.2);color:var(--cy)}.s-delivered{background:rgba(55,227,164,.2);color:var(--ok)}.s-rejected{background:rgba(255,107,139,.2);color:var(--er)}
+.key{margin-top:9px;padding:11px;border-radius:14px;background:rgba(55,227,164,.1);border:1px solid rgba(55,227,164,.45);word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:.82rem}
+.lk{display:inline-block;margin:8px 8px 0 0;padding:8px 13px;border-radius:12px;background:rgba(255,255,255,.14);color:var(--tx);text-decoration:none;font-size:.78rem;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}.stat{padding:11px;border-radius:16px;background:rgba(255,255,255,.07);font-size:.7rem;color:var(--mu)}.stat b{display:block;font-size:1.05rem;color:var(--cy);margin-top:3px}
+.pk{display:flex;gap:7px}.sb{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#6f8fb8;border-radius:12px;padding:8px 13px;font-size:1.15rem;cursor:pointer}.sb.on{color:var(--st);border-color:var(--st)}
+.stars{color:var(--st);letter-spacing:1px}
+details.fq summary{cursor:pointer;font-weight:700}details.fq p{margin-top:8px;color:var(--mu);font-size:.82rem;line-height:1.5}
+.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(1,6,20,.55);backdrop-filter:blur(6px)}.sheet.on{display:block}
+.sheet .box{position:absolute;left:12px;right:12px;top:max(70px,calc(env(safe-area-inset-top) + 62px));max-height:70dvh;max-width:560px;margin:0 auto;overflow:auto;padding:18px;animation:in .3s both}
+.fab{position:fixed;z-index:15;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:13px 22px;border-radius:99px;color:#fff;text-decoration:none;font-weight:800;font-size:.86rem;white-space:nowrap;background:linear-gradient(135deg,rgba(82,234,255,.38),rgba(43,123,255,.55));backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 10px 34px rgba(43,123,255,.55)}
+.fab svg{width:20px;height:20px;fill:#fff}
+.hid{display:none!important}
+.adm table{width:100%;border-collapse:collapse;font-size:.76rem}.adm td,.adm th{padding:6px 4px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+.adm details{margin-bottom:10px}.adm summary{cursor:pointer;font-weight:800;padding:12px 0;color:var(--cy)}
+.adm input,.adm select,.adm textarea{padding:9px 10px;font-size:14px;margin-bottom:6px}
+.adm .inl{display:flex;gap:6px;align-items:center}.adm .inl input{margin:0}
+.foot{font-size:.68rem;color:var(--mu);text-align:center;line-height:1.5;padding:6px 10px 0}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div>
+<div class="hero-sil l"><img src="/perso1.png" alt="" onerror="this.remove()"><svg viewBox="0 0 200 420" fill="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff2ff"/><stop offset="1" stop-color="#1b3fb8"/></linearGradient></defs><path d="M100 18l10 24 14-18 4 30c18 8 28 26 28 48 0 20-8 34-20 44 38 14 54 44 58 92l8 158H0l8-158c4-48 20-78 58-92-12-10-20-24-20-44 0-22 10-40 28-48l4-30 14 18z" fill="url(#g1)" opacity=".55"/></svg></div>
+<div class="hero-sil r"><img src="/perso2.png" alt="" onerror="this.remove()"><svg viewBox="0 0 200 420" fill="none"><path d="M100 24c-40 0-66 30-66 70 0 18 6 32 14 42-34 16-50 46-52 96l-4 188h216l-4-188c-2-50-18-80-52-96 8-10 14-24 14-42 0-40-26-70-66-70z" fill="url(#g1)" opacity=".5"/><circle cx="78" cy="96" r="5" fill="#fff"/><circle cx="122" cy="96" r="5" fill="#fff"/></svg></div></div>
+
+<header class="glass">
+<div class="brand"><div class="logo">SP</div><div><h1>SHADOW PASS</h1><p>Clés d'accès VPN · Free Fire</p></div></div>
+<div class="ico"><button class="ib" id="bSnd" aria-label="Son">🔇</button><button class="ib" id="bBell" aria-label="Notifications">🔔<span class="badge" id="bdg">0</span></button><button class="ib" id="bPro" aria-label="Profil">👤</button></div>
+</header>
+<nav class="glass" id="tabs"></nav>
+
+<main class="pager" id="pager">
+<!-- ACCUEIL -->
+<section class="panel"><div class="wrap">
+<div class="glass sec"><span class="tag">Boutique officielle</span><h2 style="margin-top:10px">Des clés d'accès <em>VPN</em> pour une connexion plus stable sur Free Fire</h2>
+<p class="mu">Choisis ton Pass Android, iPhone ou Émulateur, paie par NatCash et reçois ta clé dans ton espace personnel, sous 2 à 3 heures après approbation.</p>
+<div id="ann" class="al ok"></div>
+<button class="btn" data-go="1">Commander mon Pass</button></div>
+<div class="g3" id="nine" style="margin-bottom:14px"></div>
+<div class="glass sec"><h3>Nos 3 Pass</h3><div id="homeCats"></div></div>
+<p class="foot">SHADOW PASS vend des clés d'accès à des services VPN. Les résultats (ping, stabilité) dépendent de ton réseau et de ton appareil : aucun gain de FPS ni protection contre les sanctions n'est garanti. Non affilié à Garena.</p>
+</div></section>
+
+<!-- COMMANDES -->
+<section class="panel"><div class="wrap">
+<div class="glass sec" id="authBox"><div class="row"><h3>Compte client</h3><span class="tag">Historique conservé</span></div>
+<p class="mu">Connecte-toi ou crée ton compte pour commander et retrouver tes clés.</p>
+<label for="u">Nom d'utilisateur</label><input id="u" autocomplete="username" placeholder="Ex. JeanMarc">
+<label for="p">Mot de passe (6 caractères min.)</label><input id="p" type="password" autocomplete="current-password" placeholder="••••••">
+<div class="g2"><button class="btn" id="bLog">Se connecter</button><button class="btn" id="bReg">Créer un compte</button></div><div id="aa" class="al"></div></div>
+<div id="shop" class="hid">
+<div class="glass sec"><div class="row"><h3>1 · Choisis ton Pass</h3><button class="btn s" id="bOut">Déconnexion</button></div><div id="cats"></div>
+<h3 style="margin-top:8px">2 · Choisis la durée</h3><div class="opts" id="opts"></div>
+<label for="promo">Code promo / cadeau (optionnel)</label><input id="promo" placeholder="Ex. NOEL20" autocapitalize="characters">
+<p class="mu" style="margin:10px 0 0">Prix : <b id="priceL" style="color:var(--cy)">—</b></p>
+<div class="nat"><div><div class="sm" style="color:var(--mu)">3 · Paie par NatCash au</div><b id="nat">…</b></div><button class="btn s" id="bCp">Copier</button></div>
+<form id="of"><label for="tc">4 · Code de transaction (12 chiffres)</label><input id="tc" inputmode="numeric" maxlength="12" placeholder="123456789012" required>
+<label for="ss">5 · Capture d'écran du paiement</label><input id="ss" type="file" accept="image/*" required>
+<button class="btn" id="bOrd" type="submit">Confirmer ma commande</button></form><div id="oa" class="al"></div>
+<p class="mu sm" style="margin-top:10px">Ta commande est validée après vérification de ton paiement par l'administrateur.</p></div>
+<div class="glass sec"><div class="row"><h3>Mes commandes</h3><button class="btn s" id="bRf">Actualiser</button></div>
+<div class="stats"><div class="stat">Commandes<b id="s1">0</b></div><div class="stat">Payé<b id="s2">0 HTG</b></div><div class="stat">Notifications<b id="s3">0</b></div></div><div id="ol"></div></div>
+</div></div></section>
+
+<!-- CADEAU PASS -->
+<section class="panel"><div class="wrap"><div class="glass sec"><div class="row"><h3>🎁 Cadeau Pass</h3><span class="tag">Réductions & bonus</span></div>
+<p class="mu">Récupère les cadeaux, codes promo et bonus VIP partagés par l'administrateur. Un code récupéré s'utilise une fois à la commande.</p><div id="gl"></div></div></div></section>
+
+<!-- AVIS -->
+<section class="panel"><div class="wrap"><div class="glass sec"><h3>⭐ Avis clients</h3>
+<p class="mu">Moyenne : <b id="av">—</b> · <span id="tr">0</span> avis vérifié(s). Seuls les clients ayant reçu leur clé peuvent publier.</p>
+<form id="rf"><label>Ta note</label><div class="pk" id="pk"></div><label for="ra">Pseudo (optionnel)</label><input id="ra" maxlength="32" placeholder="Ex. ClientShadow">
+<label for="rc">Ton commentaire</label><textarea id="rc" maxlength="280" required placeholder="Ton expérience…"></textarea><button class="btn" type="submit">Publier mon avis</button></form>
+<div id="ra2" class="al"></div></div><div id="rl"></div></div></section>
+
+<!-- SUPPORT -->
+<section class="panel"><div class="wrap"><div class="glass sec"><div class="row"><h3>🛟 Support</h3><span class="tag" id="tgn">@Kaizen_sensi</span></div>
+<p class="mu">Problème de connexion, installation, activation de clé, commande : écris-nous sur Telegram.</p><a class="btn" id="tgb" target="_blank" rel="noopener" href="#">Ouvrir Telegram</a></div>
+<div class="glass sec"><h3>FAQ</h3>
+<details class="fq"><summary>Combien de temps pour recevoir ma clé ?</summary><p>Après vérification et approbation de ton paiement, la livraison est estimée entre 2 et 3 heures.</p></details>
+<details class="fq"><summary>Comment payer ?</summary><p>Par NatCash, au numéro affiché dans l'onglet Commandes. Envoie ensuite le code de transaction à 12 chiffres et la capture d'écran.</p></details>
+<details class="fq"><summary>Où je retrouve ma clé ?</summary><p>Dans Commandes, sous « Mes commandes », dès que le statut passe à « Livrée ». Tu es aussi prévenu par la cloche.</p></details>
+<details class="fq"><summary>Ma commande est refusée, pourquoi ?</summary><p>Le paiement n'a pas pu être vérifié (transcode ou capture incorrects). La raison apparaît dans la cloche. Corrige et recommande, ou contacte le support.</p></details>
+<details class="fq"><summary>Puis-je recevoir mes notifications sur Telegram ?</summary><p>Oui : ouvre ton profil (👤) et touche « Lier mon Telegram ».</p></details></div></div></section>
+
+<!-- ADMIN -->
+<section class="panel hid" id="admPanel"><div class="wrap adm"><div class="glass sec"><div class="row"><h3>🛠 Dashboard admin</h3><button class="btn s" id="bAdm">Actualiser</button></div><div id="adm"></div></div></div></section>
+</main>
+
+<div class="sheet" id="shN"><div class="glass box"><div class="row"><h3>🔔 Notifications</h3><button class="btn s" id="bRead">Tout marquer lu</button></div><div id="nl" style="margin-top:10px"></div></div></div>
+<div class="sheet" id="shP"><div class="glass box"><h3>👤 Mon profil</h3><div id="pf" class="mu" style="margin-top:8px"></div></div></div>
+<a class="fab" id="fab" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19c-.2 1-.8 1.2-1.6.8l-4.6-3.4-2.2 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 12.9l-4.6-1.4c-1-.3-1-1 .2-1.5L20.4 3.1c.9-.3 1.7.2 1.5 1.2z"/></svg><span id="fabT">Contacter @Kaizen_sensi</span></a>
+
+<script>
+const $=id=>document.getElementById(id),TK="sp_token",DK="sp_dev";
+const SL={pending:"En attente",to_verify:"Paiement à vérifier",approved:"Approuvée",rejected:"Refusée",delivered:"Livrée"};
+let cfg=null,me=null,selP="",selD=0,rate=5,tabs=[];
+const dev=()=>{let d=localStorage.getItem(DK);if(!d){d="sp_"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(DK,d)}return d};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=(el,m,t="ok")=>{el.textContent=m;el.className="al show "+t};
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"";
+async function api(url,o={}){
+  const h={"X-Device-Id":dev(),...(o.headers||{})},t=localStorage.getItem(TK);if(t)h.Authorization="Bearer "+t;
+  try{const r=await fetch(url,{...o,headers:h});const x=await r.text();let j;
+    try{j=JSON.parse(x)}catch{return{ok:false,error:"Le serveur ne répond pas correctement. Réessaie dans un instant."}}
+    if(r.status===401&&t&&url!=="/api/auth/me"){localStorage.removeItem(TK);setUser(null)}return j}
+  catch{return{ok:false,error:"Connexion impossible. Vérifie ton réseau."}}
+}
+const post=(u,b,t)=>api(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+
+/* ---------- onglets / swipe ---------- */
+const pager=$("pager");
+function buildTabs(){
+  tabs=["ACCUEIL","COMMANDES","CADEAU PASS","AVIS","SUPPORT"];if(me&&me.is_admin)tabs.push("ADMIN");
+  $("admPanel").classList.toggle("hid",!(me&&me.is_admin));
+  $("tabs").innerHTML=tabs.map((t,i)=>`<button class="tb" data-i="${i}">${t}</button>`).join("");sync()
+}
+function sync(){const i=Math.round(pager.scrollLeft/pager.clientWidth);document.querySelectorAll(".tb").forEach((b,k)=>{b.classList.toggle("on",k==i);if(k==i)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})})}
+let st;pager.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(sync,70)});
+const go=i=>pager.scr
